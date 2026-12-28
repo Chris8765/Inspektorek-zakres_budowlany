@@ -1,0 +1,7 @@
+{
+  "name": "inspektorek",
+  "main": "dist/server/index.mjs",
+  "compatibility_date": "2026-12-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "dist/client", "binding": "ASSETS" }
+}

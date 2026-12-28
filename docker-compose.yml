@@ -1,0 +1,29 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:?Uzupełnij ustawienia publiczne}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:?Uzupełnij ustawienia publiczne}
+        VITE_LOVABLE_AUTH_TENANT_ID: ${VITE_LOVABLE_AUTH_TENANT_ID:?Uzupełnij ustawienia publiczne}
+        VITE_LOVABLE_AUTH_CLIENT_ID: ${VITE_LOVABLE_AUTH_CLIENT_ID:?Uzupełnij ustawienia publiczne}
+    env_file: .env
+    environment:
+      PORT: 3000
+      NITRO_PORT: 3000
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/manifest.webmanifest').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    networks: [proxy]
+    # Opcjonalny katalog operacyjny, NIE baza protokołów (ta zostaje w Lovable Cloud).
+    # volumes:
+    #   - ./server-data:/app/server-data
+networks:
+  proxy:
+    driver: bridge
