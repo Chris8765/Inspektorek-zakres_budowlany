@@ -1,0 +1,2 @@
+ALTER TABLE public.inspections ADD COLUMN construction_types text[] NOT NULL DEFAULT '{}', ADD COLUMN hidden_tech text[] NOT NULL DEFAULT '{}', ADD COLUMN aesthetics jsonb NOT NULL DEFAULT '[{"id":"tynki","element":"Tynki i okładziny","condition":"dobry","remarks":""},{"id":"posadzki","element":"Posadzki","condition":"dobry","remarks":""},{"id":"elewacje","element":"Elewacje malowanie","condition":"dobry","remarks":""}]'::jsonb;
+ALTER TABLE public.inspection_items ADD COLUMN category text NOT NULL DEFAULT 'Elementy budynku';
